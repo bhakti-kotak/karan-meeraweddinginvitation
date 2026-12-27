@@ -282,7 +282,7 @@ window.WEDDING = {
     items: [
       { category: 'couple', size: 'feature', ratio: '4/3', src: 'assets/images/gallery/couple/couple-01.jpg', file: 'assets/images/gallery/couple/couple-01.jpg', alt: 'Karan twirling Meera on the dance floor', caption: 'Karan & Meera' },
       { category: 'couple', size: 'tall', ratio: '3/4', src: 'assets/images/gallery/couple/couple-02.jpg', file: 'assets/images/gallery/couple/couple-02.jpg', alt: 'Karan and Meera, hands joined and foreheads touching', caption: '' },
-      { category: 'meethi-jibh', size: 'tall', src: '', file: 'assets/images/gallery/meethi-jibh/meethi-jibh-02.jpg', alt: 'Meethi Jibh', caption: '' },
+      { category: 'meethi-jibh', size: 'tall', ratio: '3/4', src: 'assets/images/gallery/meethi-jibh/meethi-jibh-02.jpg', file: 'assets/images/gallery/meethi-jibh/meethi-jibh-02.jpg', alt: 'Karan and Meera smiling at each other at Meethi Jibh', caption: '' },
       { category: 'engagement', size: 'wide', ratio: '2/1', src: 'assets/images/gallery/engagement/engagement-01.jpg', file: 'assets/images/gallery/engagement/engagement-01.jpg', alt: 'Karan and Meera with his brother and bhabhi', caption: 'Engagement' },
       { category: 'family', size: 'photo', ratio: '3/2', src: 'assets/images/gallery/family/family-01.jpg', file: 'assets/images/gallery/family/family-01.jpg', alt: 'Karan and Meera with Karan’s parents, brother and bhabhi', caption: 'Karan’s family' },
       { category: 'engagement', size: 'photo', ratio: '3/2', src: 'assets/images/gallery/engagement/engagement-02.jpg', file: 'assets/images/gallery/engagement/engagement-02.jpg', alt: 'Meera being helped with her anklet at the engagement', caption: '' },
