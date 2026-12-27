@@ -76,7 +76,7 @@ window.WEDDING = {
         title: 'Two different routines',
         text:
           'In Dubai, Karan’s days run on precision: balance sheets, deadlines and a city that never quite slows down. In Meera’s world, the work is gentler but just as exacting: helping people move, heal and feel strong again. Two lives, each with its own rhythm.',
-        image: { src: 'assets/images/story/chapter-1.jpg', file: 'assets/images/story/chapter-1.jpg', alt: 'Karan at the office, and Meera in her white coat holding her thesis', ratio: '3/4' },
+        image: { src: '', file: 'assets/images/story/chapter-1.jpg', alt: 'Story photograph', ratio: '3/4' },
       },
       {
         title: 'One introduction',
