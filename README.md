@@ -16,12 +16,12 @@ After deploying, set `site.url` in the config to the live URL. That makes the in
 
 ## Editing content
 
-Everything lives in **`js/config/wedding.config.js`**: names, blessing, story, events, venues, gallery, invitation text and footer.
+Everything lives in **`js/config/wedding.config.js`**: names, blessing, story, friends (“The guys”), events, venues, gallery, invitation text and footer.
 
 - **Photos:** drop files into `assets/images/...` and set the matching `src` in the config. Any empty `src` shows a designed placeholder. Open the site with `?edit` (for example `index.html?edit`) to see which file path each placeholder expects.
 - **Dates:** all functions are marked confirmed, so “Add to calendar” is shown. If a detail changes, set `confirmed: false` on that event to show a “To be confirmed” tag.
 - **Venue directions:** a venue's `destination` field takes exact coordinates, for example `"23.0225,72.5714"`. Setting it sends Get directions to the precise spot. You can also fill in `city`, or paste a Google Maps share link into `mapsUrl`.
-- **Music:** copy your audio file to `assets/audio/bhajan.mp3` (an .mp3 of a few MB is ideal). It starts when a guest taps “Tap to enter” and loops from `music.startAt` seconds (10). It deploys to Vercel along with everything else. If the file is missing, a soft built-in flute plays instead. Only use music you have the rights to.
+- **Music:** copy your audio file into `assets/audio/` under a new file name (an .mp3 of a few MB is ideal) and set `music.src` in the config to its path. It starts when a guest taps “Tap to enter” and loops from `music.startAt` seconds. It deploys to Vercel along with everything else. If the file is missing, the site stays silent. Only use music you have the rights to.
 - **WhatsApp:** the invitation's WhatsApp button opens a chat with the number in `contact.whatsapp`.
 - **Families:** edit the names under `invitation.families`.
 - **Shreenathji image:** set `blessing.shreenathjiImage` if you want a picture instead of the peacock-feather motif.

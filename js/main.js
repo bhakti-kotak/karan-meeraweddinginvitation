@@ -19,13 +19,14 @@
   KM.$('[data-slot="hero-pond"]').innerHTML = KM.Art.lotusPond();
   KM.$('[data-slot="hero-cow"]').innerHTML = KM.Art.cow();
   var img = W.blessing.shreenathjiImage;
-  KM.$('[data-slot="niche"]').innerHTML = img && img.src
-    ? '<img src="' + KM.esc(img.src) + '" alt="' + KM.esc(img.alt) + '">'
-    : KM.Art.peacockFeather();
+  if (img && img.src) {
+    KM.$('[data-slot="niche"]').innerHTML = '<img src="' + KM.esc(img.src) + '" alt="' + KM.esc(img.alt) + '">';
+    KM.$('.niche').hidden = false;
+  }
 
   // 3. Sections
   var sections = [
-    ['nav', KM.Nav], ['marquee', KM.Marquee], ['story', KM.Story], ['celebrations', KM.Events],
+    ['nav', KM.Nav], ['marquee', KM.Marquee], ['story', KM.Story], ['friends', KM.Friends], ['celebrations', KM.Events],
     ['gallery', KM.Gallery], ['invitation', KM.Invitation], ['venues', KM.Venues], ['footer', KM.Footer],
   ];
   sections.forEach(function (s) {

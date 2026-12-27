@@ -147,14 +147,14 @@
 @media (min-width: 860px) { .childhood__stage { grid-template-columns: 1fr minmax(120px, 220px) 1fr; align-items: center; gap: 0; } }
 .kid { display: grid; justify-items: center; gap: 26px; width: 100%; }
 .kid__stack { position: relative; width: min(64vw, 300px); aspect-ratio: 1 / 1.18; }
-.polaroid {
+.kid .polaroid {
   --spread: 1; position: absolute; inset: 0; padding: 12px 12px 0; background: #fffdf8; border-radius: 4px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 22px 40px -24px rgba(58, 11, 23, 0.5);
   display: grid; grid-template-rows: auto 1fr;
   transition: box-shadow 0.5s var(--ease);
 }
-.polaroid .media { border-radius: 2px; }
-.polaroid .ph__label { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 1.5rem; color: inherit; }
+.kid .polaroid .media { border-radius: 2px; }
+.kid .polaroid .ph__label { font-family: var(--f-script); text-transform: none; letter-spacing: 0; font-size: 1.5rem; color: inherit; }
 .polaroid__cap { display: grid; place-items: center; font-family: var(--f-script); font-size: 1.35rem; color: var(--ink-soft); padding: 4px 0; }
 /* fan-out driven by scroll (--p from [data-progress]) */
 .childhood__stage { --e: clamp(0, calc(var(--p, 1) * 1.6), 1); }
@@ -165,8 +165,8 @@
 .kid--b .polaroid:nth-child(1) { --r: 3deg; }
 .kid--b .polaroid:nth-child(2) { --x: 16%; --r: 11deg; }
 .kid--b .polaroid:nth-child(3) { --x: -16%; --r: -9deg; }
-.polaroid.tilt { transition: box-shadow 0.5s var(--ease); }
-.polaroid:hover { z-index: 4; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 40px 60px -30px rgba(58, 11, 23, 0.6); }
+.kid .polaroid.tilt { transition: box-shadow 0.5s var(--ease); }
+.kid .polaroid:hover { z-index: 4; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 40px 60px -30px rgba(58, 11, 23, 0.6); }
 .kid__tape { position: absolute; left: 50%; top: -14px; z-index: 5; width: 96px; height: 28px; margin-left: -48px; background: rgba(232, 214, 176, 0.75); rotate: -4deg; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
 .kid--b .kid__tape { rotate: 5deg; }
 .kid__label { font-size: clamp(2.4rem, 5vw, 3.4rem); color: var(--wine); }
@@ -289,27 +289,7 @@
 .intro__btn:hover, .intro__btn:focus-visible { background: rgba(248, 242, 231, 0.14); border-color: var(--gold-soft); transform: translateY(-2px); }
 .intro__btn--main { background: var(--ivory); color: var(--wine-deep); border-color: var(--ivory); }
 .intro__btn--main:hover, .intro__btn--main:focus-visible { background: var(--gold-pale); color: var(--wine-deep); }
-.intro__bars, .music-btn__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
-.intro__bars i, .music-btn__bars i { display: block; width: 2px; background: currentColor; border-radius: 2px; height: 40%; animation: eq 1.1s ease-in-out infinite; }
-.intro__bars i:nth-child(2), .music-btn__bars i:nth-child(2) { animation-delay: -0.35s; }
-.intro__bars i:nth-child(3), .music-btn__bars i:nth-child(3) { animation-delay: -0.7s; }
-.music-btn__bars i:nth-child(4) { animation-delay: -0.2s; }
-@keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
 @keyframes orbDrift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(6vmax, 4vmax, 0) scale(1.15); } }
-
-/* ---------- Floating music button ---------- */
-.music-btn {
-  position: fixed; left: clamp(14px, 2vw, 26px); bottom: clamp(14px, 2vw, 26px); z-index: 90;
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 16px; border-radius: 999px;
-  font-family: var(--f-sans); font-size: 0.8rem; font-weight: 500; color: var(--wine);
-  background: rgba(247, 240, 227, 0.72); border: 1px solid rgba(90, 21, 38, 0.14);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 14px 34px -18px rgba(58, 11, 23, 0.55);
-  transition: background-color 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
-}
-.music-btn:hover { transform: translateY(-2px); }
-.music-btn .music-btn__bars i { animation-play-state: paused; height: 30%; }
-.music-btn.is-playing { background: var(--wine); color: var(--ivory); border-color: var(--wine); }
-.music-btn.is-playing .music-btn__bars i { animation-play-state: running; }
 
 /* ---------- Bloom (replaces the marquee) ---------- */
 .bloom { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--parchment), var(--ivory)); }
@@ -440,7 +420,6 @@ html:not(.motion-ok) .chapter__num circle { stroke-dashoffset: 0; }
   .bloom__flower { rotate: none; }
   .chapter__num circle { stroke-dashoffset: 0; }
 }
-@media (max-width: 560px) { .music-btn__text { display: none; } .music-btn { padding: 0 15px; } }
 
 /* ---------- A better opening ---------- */
 .intro { clip-path: circle(150% at 50% 38%); transition: clip-path 1.5s var(--ease-io); }
@@ -693,7 +672,6 @@ html:not(.motion-ok) .chapter__num circle { stroke-dashoffset: 0; }
   .tabbar a:active { transform: scale(0.9); }
   .tabbar__dot { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5); border-radius: 18px; background: linear-gradient(160deg, #f0d79a, #c9a35a); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.5s var(--ease), opacity 0.3s; }
   .tabbar__dot.is-off { opacity: 0; }
-  .music-btn { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
   .site-footer { padding-bottom: 110px; }
 
   /* swipeable function cards */
@@ -716,3 +694,50 @@ html:not(.motion-ok) .chapter__num circle { stroke-dashoffset: 0; }
 .footer__family { display: grid; gap: 28px; margin: 28px auto 6px; max-width: 760px; text-align: center; }
 .footer__family ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; font-family: var(--f-display); font-style: italic; font-size: 1.05rem; opacity: 0.9; }
 @media (max-width: 560px) { .footer__family ul { grid-template-columns: 1fr; } }
+
+/* ---------- The guys: Karan's friends ---------- */
+.guys { overflow: clip; color: var(--ivory); background: radial-gradient(ellipse 60% 50% at 15% 25%, rgba(217, 148, 48, 0.16), transparent 70%), radial-gradient(ellipse 60% 60% at 90% 90%, rgba(168, 90, 99, 0.32), transparent 70%), var(--wine-deep); }
+.guys .eyebrow { color: var(--gold-pale); }
+.guys__title { margin-top: 24px; font-size: var(--fs-h1); }
+.guys__title span { display: block; }
+.guys__title em { color: var(--gold-soft); }
+.guys__main { display: grid; gap: clamp(48px, 7vw, 110px); margin-top: clamp(48px, 6vw, 90px); }
+.guys__photos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 3.4vw, 48px) clamp(20px, 2.4vw, 34px); align-items: start; align-self: center; }
+.guys__print { --r: 2deg; position: relative; padding: clamp(10px, 1.2vw, 16px) clamp(10px, 1.2vw, 16px) clamp(34px, 4vw, 56px); background: #fffdf8; border-radius: 4px; box-shadow: 0 40px 70px -34px rgba(0, 0, 0, 0.75); }
+.guys__print:first-child { --r: -2deg; grid-column: 1 / -1; }
+.guys__print:nth-child(3n) { --r: -1.5deg; }
+.guys__print, .guys__print.reveal.is-in { transform: rotate(var(--r)); }
+.guys__print:not(:first-child) { padding: 9px 9px clamp(22px, 2.4vw, 34px); }
+.guys__print:not(:first-child) .guys__tape { width: 70px; height: 22px; margin-left: -35px; top: -11px; }
+.guys__tape { position: absolute; left: 50%; top: -14px; z-index: 1; width: 110px; height: 28px; margin-left: -55px; background: rgba(232, 214, 176, 0.82); rotate: -3deg; }
+.guys__text { display: grid; gap: 1.2em; align-content: center; max-width: 34em; }
+.guys__text .lead { color: rgba(247, 240, 227, 0.84); }
+.guys__places { display: grid; gap: 28px; margin-top: clamp(64px, 8vw, 110px); }
+.guys__places li { position: relative; padding-left: 28px; border-left: 1px solid rgba(205, 173, 116, 0.45); }
+.guys__places li::before { content: ''; position: absolute; left: -5px; top: 0.7em; width: 9px; height: 9px; border-radius: 50%; background: var(--gold-soft); }
+.guys__place { font-family: var(--f-display); font-size: var(--fs-h3); line-height: 1.1; }
+.guys__note { margin-top: 4px; color: var(--gold-pale); }
+.guys__thanks { max-width: 30ch; margin: clamp(64px, 8vw, 110px) auto 0; text-align: center; text-wrap: balance; font-family: var(--f-display); font-style: italic; font-weight: 300; font-size: var(--fs-h3); line-height: 1.2; }
+@media (min-width: 760px) {
+  .guys__places { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .guys__places li { padding: 24px 24px 0 0; border-left: 0; border-top: 1px solid rgba(205, 173, 116, 0.45); }
+  .guys__places li::before { left: 0; top: -5px; }
+}
+@media (min-width: 960px) { .guys__main { grid-template-columns: 7fr 6fr; } }
+
+/* Role · place separator: a dot, not a line */
+.about__meta .person__sep { width: 5px; height: 5px; border-radius: 50%; }
+.hero__blessing-line { text-wrap: balance; }
+
+/* Shreenathji in the opening frame: a soft arch, so the mukut is never cropped */
+.niche { width: 84px; aspect-ratio: 9 / 16; clip-path: none; border-radius: 50% 50% 4px 4px / 14% 14% 4px 4px; overflow: hidden; }
+.niche__inner { inset: 2px; padding: 0; clip-path: none; border-radius: inherit; overflow: hidden; }
+.niche__inner img { object-fit: cover; }
+@media (min-width: 1000px) { .niche { width: 104px; } }
+@media (min-width: 1000px) and (max-height: 760px) { .niche { width: 76px; } }
+.invite__crown:has(.invite__deity) { aspect-ratio: 240 / 160; padding-top: 17%; }
+.invite__deity { width: 21%; max-height: none; border: 2px solid var(--gold); border-radius: 50% 50% 4px 4px / 14% 14% 4px 4px; }
+.invite__names:focus { outline: none; } /* focused by script when the card opens; not a control */
+.invite__when { text-wrap: balance; }
+/* group photos need the full width on phones, or faces are too small to see */
+@media (max-width: 600px) { .guys__photos { grid-template-columns: 1fr; gap: 38px; } }

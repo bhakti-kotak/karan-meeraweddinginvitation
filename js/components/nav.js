@@ -2,6 +2,7 @@
 (function (KM) {
   var LINKS = [
     { href: '#story', label: 'Our Story' },
+    { href: '#guys', label: 'The Guys', tab: false }, // in the menus, not the five-slot phone tab bar
     { href: '#celebrations', label: 'Celebrations' },
     { href: '#gallery', label: 'Gallery' },
     { href: '#invitation', label: 'Invitation' },
@@ -11,10 +12,12 @@
   KM.Nav = {
     render: function (mount) {
       var W = window.WEDDING;
+      if (!W.friends || W.friends.visible === false) LINKS = LINKS.filter(function (l) { return l.href !== '#guys'; });
+      var TABS = LINKS.filter(function (l) { return l.tab !== false; });
       var g = KM.esc(W.couple.groom.name), b = KM.esc(W.couple.bride.name); // groom's side: Karan first
       mount.innerHTML =
         '<div class="nav__bar wrap">' +
-        '<a class="nav__brand" href="#top" aria-label="' + g + ' and ' + b + ' — back to top">' +
+        '<a class="nav__brand" href="#top" aria-label="' + g + ' and ' + b + ', back to top">' +
         KM.Logo.monogram({ decorative: true, className: 'nav__mono' }) +
         '<span class="nav__brand-text">' + g + ' <i>&amp;</i> ' + b + '</span></a>' +
         '<nav class="nav__links" aria-label="Primary"><ul>' +
@@ -41,7 +44,7 @@
       tabs.className = 'tabbar'; tabs.setAttribute('aria-label', 'Sections');
       var TI = { '#story': 'story', '#celebrations': 'calendar', '#gallery': 'image', '#invitation': 'mail', '#venues': 'pin' };
       var TL = { '#story': 'Story', '#celebrations': 'Events', '#gallery': 'Gallery', '#invitation': 'Invite', '#venues': 'Venues' };
-      tabs.innerHTML = '<span class="tabbar__dot" aria-hidden="true"></span>' + LINKS.map(function (l) {
+      tabs.innerHTML = '<span class="tabbar__dot" aria-hidden="true"></span>' + TABS.map(function (l) {
         return '<a href="' + l.href + '" data-tab="' + l.href + '">' + KM.Art.icon(TI[l.href]) + '<span>' + TL[l.href] + '</span></a>';
       }).join('');
       document.body.appendChild(tabs);
@@ -54,7 +57,7 @@
         });
         dot.classList.toggle('is-off', !href);
       }
-      var secs = LINKS.map(function (l) { return document.querySelector(l.href); }).filter(Boolean);
+      var secs = TABS.map(function (l) { return document.querySelector(l.href); }).filter(Boolean);
       window.addEventListener('scroll', function () {
         var y = window.scrollY, cur = '';
         secs.forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.35) cur = '#' + sec.id; });

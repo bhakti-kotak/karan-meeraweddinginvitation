@@ -12,13 +12,13 @@ const { chromium } = require('playwright');
 const C = { wine: '#5a1526', gold: '#b08a4c', goldPale: '#e8d6b0', ivory: '#f7f0e3', terracotta: '#7d2133', ink: '#24060e' };
 const standalone = (color, bg) =>
   L.monogram({ title: 'Karan & Meera' })
-    .replace('class="km-monogram"', 'width="344" height="452"')
+    .replace('class="km-monogram"', 'width="344" height="381"')
     .replace(/currentColor/g, color);
 
 fs.writeFileSync(path.join(out, 'monogram-wine.svg'), standalone(C.wine));
 fs.writeFileSync(path.join(out, 'monogram-gold.svg'), standalone(C.gold));
 fs.writeFileSync(path.join(out, 'monogram-ivory.svg'), standalone(C.ivory));
-fs.writeFileSync(path.join(out, 'favicon.svg'), L.mark({ background: C.terracotta, color: C.ivory }));
+fs.writeFileSync(path.join(out, 'favicon.svg'), L.mark({ background: C.terracotta, color: C.ivory, weight: 4 })); // heavier: hairlines must survive at tab size
 
 /* Wordmark: "Karan & Meera" outlined from Cormorant Garamond (Light + Italic amp). */
 function woff2ToFont(file) {
@@ -55,19 +55,19 @@ if (fontDir) {
   const tmp = path.join(require('os').tmpdir(), 'km-brand-' + process.pid + '.html');
   const shot = async (html, w, h, file) => {
     await p.setViewportSize({ width: w, height: h });
-    fs.writeFileSync(tmp, `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0">${html}</body></html>`);
+    fs.writeFileSync(tmp, `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;overflow:hidden">${html}</body></html>`);
     await p.goto('file://' + tmp);
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(150);
     await p.screenshot({ path: path.join(out, file), omitBackground: false });
   };
-  const icon = (s) => `<div style="width:${s}px;height:${s}px">${L.mark({ background: C.terracotta, color: C.ivory }).replace('<svg ', '<svg width="' + s + '" height="' + s + '" ')}</div>`;
-  await shot(icon(32), 32, 32, 'favicon-32.png');
+  const icon = (s, weight) => `<div style="width:${s}px;height:${s}px">${L.mark({ background: C.terracotta, color: C.ivory, weight }).replace('<svg ', '<svg width="' + s + '" height="' + s + '" ')}</div>`;
+  await shot(icon(32, 4), 32, 32, 'favicon-32.png');
   await shot(icon(180), 180, 180, 'apple-touch-icon.png');
   await shot(icon(512), 512, 512, 'icon-512.png');
 
   // Share card (Open Graph) 1200 x 630
-  const fontUrl = (f) => 'file://' + path.join(root, 'assets', 'fonts', f);
+  const fontUrl = (f) => require('url').pathToFileURL(path.join(root, 'assets', 'fonts', f)).href;
   const og = `
   <style>
   @font-face{font-family:C;font-weight:300;src:url('${fontUrl('cormorant-garamond-latin-300-normal.woff2')}')}

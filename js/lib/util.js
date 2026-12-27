@@ -38,7 +38,7 @@
     } else {
       var label = opts.label || (item.type === 'video' ? 'Film to come' : 'Photograph to come');
       inner =
-        '<div class="ph ph--' + (opts.tone || 'ivory') + '" role="img" aria-label="' + KM.esc((item.alt || 'Photo') + ' — placeholder') + '">' +
+        '<div class="ph ph--' + (opts.tone || 'ivory') + '" role="img" aria-label="' + KM.esc((item.alt || 'Photo') + ' (placeholder)') + '">' +
         '<div class="ph__inner">' + KM.Art.placeholderMotif() +
         '<span class="ph__label">' + KM.esc(label) + '</span>' +
         '<span class="ph__file">' + KM.esc(item.file || '') + '</span>' +
@@ -89,7 +89,7 @@
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
       'DTSTART:' + d + 'T' + t,
       'DTEND:' + d + 'T' + endH + (ev.time || '09:00').split(':')[1] + '00',
-      'SUMMARY:' + ev.name + ' — Karan & Meera',
+      'SUMMARY:' + ev.name + ' of Karan & Meera',
       'LOCATION:' + [v.name, v.address, v.city].filter(Boolean).join(', ').replace(/,/g, '\\,'),
       'DESCRIPTION:' + (ev.description || '').replace(/\n/g, '\\n').replace(/,/g, '\\,'),
       'END:VEVENT', 'END:VCALENDAR',

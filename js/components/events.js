@@ -28,7 +28,7 @@
     if (ev.confirmed) return '';
     return (
       '<p class="event__flag"><span class="tag tag--tbc">To be confirmed</span>' +
-      '<span class="event__flag-text">From the printed invitation — date, time &amp; venue awaiting confirmation.</span></p>'
+      '<span class="event__flag-text">From the printed invitation. Date, time &amp; venue awaiting confirmation.</span></p>'
     );
   }
 
@@ -246,8 +246,8 @@
       '<footer class="fcard__foot">' +
       (d ? '<div class="fdate"><span class="fdate__day">' + d.day + '</span><span class="fdate__rest"><b>' + d.month + ' ' + d.year + '</b><small>' + d.weekday + '</small></span></div>' : '') +
       '<dl class="fmeta">' +
-      '<div><dt class="label">Time</dt><dd>' + (ev.timeLabel ? e(ev.timeLabel) : '—') + '</dd></div>' +
-      '<div><dt class="label">Venue</dt><dd>' + (v ? e(v.name) + '<small>' + [v.address, v.city].filter(Boolean).map(e).join(', ') + '</small>' : '—') + '</dd></div>' +
+      '<div><dt class="label">Time</dt><dd>' + (ev.timeLabel ? e(ev.timeLabel) : 'To be announced') + '</dd></div>' +
+      '<div><dt class="label">Venue</dt><dd>' + (v ? e(v.name) + '<small>' + [v.address, v.city].filter(Boolean).map(e).join(', ') + '</small>' : 'To be announced') + '</dd></div>' +
       '</dl>' +
       actions(ev, theme === 'wedding') +
       '</footer>' +
@@ -269,7 +269,7 @@
         '<div class="wrap celebrations__intro">' +
         '<p class="eyebrow reveal">The celebrations</p>' +
         '<h2 class="h2 reveal" id="celebrations-title">Every ritual, <em>a reason to gather.</em></h2>' +
-        '<p class="lead reveal">From the first sweet bite of mithai to the final phera — every celebration of Karan &amp; Meera’s wedding, in one place.</p>' +
+        '<p class="lead reveal">From the first sweet bite of mithai to the final phera, every celebration of Karan &amp; Meera’s wedding in one place.</p>' +
         countdown() +
         journey(all) +
         '</div>' +
@@ -320,14 +320,14 @@
         if (mem) {
           var ev2 = window.WEDDING.events.filter(function (x) { return x.id === mem.getAttribute('data-memories'); })[0];
           var items = ev2.photos.map(function (p) { return Object.assign({ caption: p.caption || ev2.name }, p); });
-          if (ev2.video && ev2.video.src) items.push(Object.assign({ type: 'video', caption: ev2.name + ' — film' }, ev2.video));
+          if (ev2.video && ev2.video.src) items.push(Object.assign({ type: 'video', caption: ev2.name + ' film' }, ev2.video));
           KM.Lightbox.open(items, 0, mem);
           return;
         }
         var film = evt.target.closest('[data-film]');
         if (film) {
           var ev3 = window.WEDDING.events.filter(function (x) { return x.id === film.getAttribute('data-film'); })[0];
-          KM.Lightbox.open([Object.assign({ type: 'video', caption: ev3.name + ' — film' }, ev3.video)], 0, film);
+          KM.Lightbox.open([Object.assign({ type: 'video', caption: ev3.name + ' film' }, ev3.video)], 0, film);
         }
       });
     },

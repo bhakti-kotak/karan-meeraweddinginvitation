@@ -46,7 +46,7 @@
           }).join('') + '</div>' : '') +
         (F.contacts && F.contacts.length
           ? '<ul class="footer__contacts">' + F.contacts.map(function (c) {
-              return '<li><span class="label">' + e(c.label) + '</span>' + e(c.name) + (c.phone ? ' — <a href="tel:' + e(c.phone.replace(/[^\d+]/g, '')) + '">' + e(c.phone) + '</a>' : '') + '</li>';
+              return '<li><span class="label">' + e(c.label) + '</span>' + e(c.name) + (c.phone ? ', <a href="tel:' + e(c.phone.replace(/[^\d+]/g, '')) + '">' + e(c.phone) + '</a>' : '') + '</li>';
             }).join('') + '</ul>'
           : '') +
         '<nav class="footer__nav" aria-label="Footer"><a href="#story">Story</a><a href="#celebrations">Celebrations</a><a href="#gallery">Gallery</a><a href="#invitation">Invitation</a><a href="#venues">Venues</a></nav>' +

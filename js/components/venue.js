@@ -70,7 +70,7 @@
         '<header class="venues__head">' +
         '<p class="eyebrow reveal">Venues</p>' +
         '<h2 class="h2 reveal" id="venues-title">Where to <em>find us</em></h2>' +
-        '<p class="lead reveal">Tap <em>Get directions</em> and Google Maps will guide you there from wherever you are — or tap a map to explore the area.</p>' +
+        '<p class="lead reveal">Tap <em>Get directions</em> and Google Maps will guide you there from wherever you are, or tap a map to explore the area.</p>' +
         '</header>' +
         '<div class="venues__grid">' + cards + '</div>' +
         '</div>';

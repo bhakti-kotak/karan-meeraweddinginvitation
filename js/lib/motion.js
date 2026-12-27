@@ -35,7 +35,7 @@
       this.fill();
       this.reveals();
       this.progress();
-      if (reduce) { if (KM.Music) { KM.Music.mountButton(); KM.Music.autostart(); } return; }
+      if (reduce) { if (KM.Music) { KM.Music.autostart(); } return; }
       this.intro();
       this.cursor();
       this.touchFx();
@@ -138,7 +138,7 @@
     /* Opening curtain: the monogram writes itself, then the guest chooses to
        enter with or without music. Shown once per visit. */
     intro: function () {
-      try { if (sessionStorage.getItem('km-intro')) { if (KM.Music) { KM.Music.mountButton(); KM.Music.autostart(); } return; } } catch (err) {}
+      try { if (sessionStorage.getItem('km-intro')) { if (KM.Music) { KM.Music.autostart(); } return; } } catch (err) {}
       var W = window.WEDDING;
       var el = document.createElement('div');
       el.className = 'intro on-dark';
@@ -166,7 +166,7 @@
       function lift(withMusic) {
         if (done) return; done = true;
         try { sessionStorage.setItem('km-intro', '1'); } catch (err) {}
-        if (KM.Music) { KM.Music.play(); KM.Music.mountButton(); }
+        if (KM.Music) KM.Music.play();
         el.classList.add('is-out');
         root.classList.remove('intro-on');
         setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1500);
